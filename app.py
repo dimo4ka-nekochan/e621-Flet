@@ -1,4 +1,5 @@
 import flet as ft
+import asyncio
 
 from Flet.elements.floatingline import FloatingLine
 from Flet.elements.imagearrow import ImageFeed
@@ -15,6 +16,7 @@ import logging
 logging.getLogger("flet").disabled = True
 logging.getLogger("flet_desktop").disabled = True
 logger = logging.getLogger("APP")
+
 
 def cache_get(key):
     cached = cache.get(f"settings:{key}")
@@ -49,7 +51,7 @@ class App(ft.Stack):
             self.state.login,
             self.state.api_key
         )
-        self.image_feed = ImageFeed()        
+        self.image_feed = ImageFeed(self.client.favorites)        
         self.floating_buttons = FloatingButtons()
 
         self.subscribe_events()
@@ -99,7 +101,7 @@ class App(ft.Stack):
         self.client.auth(self.state.login, self.state.api_key)
         await self.clear_image_feed()
 
-    async def add_pictures_to_feed(self):  
+    async def add_pictures_to_feed(self):
         try:
             if not self.state.searched_posts:
                 self.state.searched_posts = self.client.posts(self.state.search)

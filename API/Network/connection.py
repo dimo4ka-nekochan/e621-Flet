@@ -1,5 +1,7 @@
 import httpx
 from collections.abc import Callable
+from httpx._client import UseClientDefault
+from httpx._types import RequestExtensions
 import truststore
 truststore.inject_into_ssl()
 
@@ -51,7 +53,18 @@ class AsyncHTTPSClient(httpx.AsyncClient):
             subscriber()
 
         return response.content
+    
+    async def post(self, url, data, params=None):
+        response = await super().post(url=url, params=params, data=data)
+        response.raise_for_status()
 
+        return response
+
+    async def delete(self, url, params=None):
+        response = await super().delete(url=url, params=params)
+        response.raise_for_status()
+
+        return response
 
 https_client = AsyncHTTPSClient()
 logining.change_auth_credentials_subscribers.append(https_client.change_auth)    

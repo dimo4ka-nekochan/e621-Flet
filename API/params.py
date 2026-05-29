@@ -92,4 +92,4 @@ class Tags:
         user_id = MetaTegStr("user_id")
         user = MetaTegStr("user")
         fav = MetaTegStr("fav")
-        voted = MetaTegStr("voted")
+        voted = MetaTegStr("voted")  
