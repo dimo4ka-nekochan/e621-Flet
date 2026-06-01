@@ -1,5 +1,4 @@
 import flet as ft
-import asyncio
 
 from Flet.elements.floatingline import FloatingLine
 from Flet.elements.imagearrow import ImageFeed
@@ -108,6 +107,7 @@ class App(ft.Stack):
 
             await self.image_feed.put_images(await self.state.searched_posts.take())           
         except Exception as e:
+            logger.exception("Unhandled exception")
             self.show_message(f"{type(e).__name__}: {e}", ft.Colors.RED)
 
     async def clear_image_feed(self):
